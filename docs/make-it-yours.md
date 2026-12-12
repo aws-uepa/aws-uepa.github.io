@@ -44,6 +44,7 @@ Remove the files listed in [NOTICE.md](../NOTICE.md): logos and photos are not c
 
 ## 5. Before publishing
 
+- Create your own `indexNowKey` in `src/data/site.yaml`, with `openssl rand -hex 16`.
 - Update `README.md`, `LICENSE`, `CODE_OF_CONDUCT.md`, `SECURITY.md` and `.github/CODEOWNERS` with your names and contacts.
 - Change the redirects in `astro.config.ts` and `src/lib/hash-links.ts`, or remove them.
 - Run the checks listed in [CONTRIBUTING.md](../CONTRIBUTING.md).

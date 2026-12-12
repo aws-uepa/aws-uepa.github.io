@@ -20,7 +20,8 @@
     "test:e2e": "playwright test",
     "lighthouse": "lhci autorun",
     "events:sync": "node scripts/sync-events.ts",
-    "photo": "node scripts/add-photo.ts"
+    "photo": "node scripts/add-photo.ts",
+    "notify": "node scripts/notify-search.ts"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.8",

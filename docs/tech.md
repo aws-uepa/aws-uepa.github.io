@@ -25,6 +25,7 @@
 | `npm run lighthouse` | Measures five pages, three times each |
 | `npm run events:sync` | Creates drafts for new Meetup events |
 | `npm run photo` | Prepares a photo for the site |
+| `npm run notify` | Sends the published pages to the search engines that support IndexNow. The deploy runs it |
 
 `test:site`, `test:e2e` and `lighthouse` read `dist/`, so run `npm run build` first.
 

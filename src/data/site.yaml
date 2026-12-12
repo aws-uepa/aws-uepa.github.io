@@ -23,7 +23,7 @@ address:
   countryCode: BR
 
 # Token from Google Search Console (Settings > Ownership verification > HTML tag).
-googleSiteVerification: ""
+googleSiteVerification: "Xto6QOmTOaadJntVI281iiHp6s0DjuNAGYfQGnDWkv4"
 
 # Public key that proves to IndexNow that we own the address. Any 32 hexadecimal digits will do.
 indexNowKey: 4b6cd127ba0e29938abdc34e0764b13a

@@ -1,0 +1,15 @@
+date: 2026-03-14
+photo:
+  src: ./first-group.jpg
+  alt:
+    pt: As seis pessoas da equipe no palco do primeiro meetup
+    en: The six team members on stage at the first meetup
+title:
+  pt: O primeiro do Norte
+  en: First in Northern Brazil
+text:
+  pt: Somos o primeiro grupo estudantil oficial da AWS na Região Norte. Depois vieram os da UFPA, da UNAMA e do IFPA.
+  en: We are the first official AWS student group in Northern Brazil. Groups at UFPA, UNAMA and IFPA followed.
+source:
+  name: Portal Debate
+  url: https://debatecarajas.com.br/aluno-da-uepa-conquista-premio-internacional-na-area-de-computacao/

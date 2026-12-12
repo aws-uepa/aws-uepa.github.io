@@ -1,0 +1,9 @@
+name: Redocted
+order: 2
+icon: game
+image: ./redocted.jpg
+text:
+  pt: "Um jogo por dia: descubra qual página da documentação está escondida."
+  en: "A daily game: guess which documentation page is hidden."
+repository: https://github.com/jhermesn/redocted
+website: https://jhermesn.dev/redocted/

@@ -1,0 +1,8 @@
+order: 4
+onHome: true
+question:
+  pt: Quanto custa?
+  en: How much does it cost?
+answer:
+  pt: Entrar no grupo é gratuito, assim como os meetups. Eventos maiores, como o AWS Student Community Day Norte, podem cobrar ingresso. Nesse caso, o valor aparece na página de inscrição.
+  en: Joining the group is free, and so are the meetups. Larger events, such as AWS Student Community Day Norte, may charge for tickets. When they do, the price is on the registration page.

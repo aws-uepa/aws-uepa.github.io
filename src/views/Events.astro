@@ -1,0 +1,68 @@
+---
+import EventCard from '../components/EventCard.astro';
+import NextEvent from '../components/NextEvent.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { useTexts } from '../i18n/index.ts';
+import type { Locale } from '../i18n/locales.ts';
+import { ROUTES } from '../i18n/routes.ts';
+import Base from '../layouts/Base.astro';
+import { getAgenda } from '../lib/events.ts';
+import { formatDate } from '../lib/format.ts';
+import { site } from '../lib/site.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const texts = useTexts(locale);
+const t = texts.events;
+const { upcoming, past, onlyOnMeetup } = await getAgenda();
+const hasUpcoming = upcoming.length + onlyOnMeetup.length > 0;
+---
+
+<Base
+  locale={locale}
+  paths={ROUTES.events}
+  title={t.metaTitle}
+  description={t.metaDescription}
+  crumbs={[{ name: t.title, path: ROUTES.events[locale] }]}
+>
+  <PageHeader title={t.title} intro={t.intro} seed="events" />
+  <section>
+    <div class="frame">
+      <h2 class="pad text-title pt-14 pb-8">{t.upcoming}</h2>
+    </div>
+    {upcoming.map((event) => <NextEvent event={event} locale={locale} />)}
+    <div class="frame">
+      {
+        hasUpcoming ? (
+          <ul>
+            {onlyOnMeetup.map((event) => (
+              <li class="pad border-b border-line py-7">
+                <h3 class="text-heading">
+                  <a href={event.url} class="link">{event.title}</a>
+                </h3>
+                <p class="mt-2 text-soft">
+                  <time datetime={event.start}>{formatDate(new Date(event.start), locale)}</time>
+                </p>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="pad pb-10 text-soft">
+            <a href={site.links.meetup} class="link">{t.none}</a>
+          </p>
+        )
+      }
+    </div>
+  </section>
+  <section>
+    <div class="frame overflow-hidden">
+      <h2 class="pad text-title pt-14 pb-8">{t.past}</h2>
+      <ul class="grid sm:grid-cols-2 lg:grid-cols-3">
+        {past.map((event) => <EventCard event={event} locale={locale} />)}
+      </ul>
+    </div>
+  </section>
+</Base>

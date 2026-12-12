@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import type { Locale } from '../i18n/locales.ts';
+
+interface Props {
+  locale: Locale;
+  onlyHome?: boolean;
+}
+
+const { locale, onlyHome = false } = Astro.props;
+// On the home page the questions sit under a section heading.
+const Heading = onlyHome ? 'h3' : 'h2';
+const entries = (await getCollection('faq', ({ data }) => data.onHome || !onlyHome)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<div class="border-b border-line">
+  {
+    entries.map(({ id, data }, index) => (
+      <details id={id} class="group border-t border-line" open={!onlyHome || index === 0}>
+        <summary class="flex cursor-pointer list-none items-start justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
+          <Heading class="text-heading">{data.question[locale]}</Heading>
+          <span
+            aria-hidden="true"
+            class="relative mt-2 size-4 shrink-0 before:absolute before:inset-x-0 before:top-1/2 before:h-0.5 before:-translate-y-1/2 before:bg-white after:absolute after:inset-y-0 after:left-1/2 after:w-0.5 after:-translate-x-1/2 after:bg-white group-open:after:hidden"
+          />
+        </summary>
+        <p class="max-w-[68ch] pb-6 text-soft">{data.answer[locale]}</p>
+      </details>
+    ))
+  }
+</div>

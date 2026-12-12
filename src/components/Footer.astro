@@ -1,0 +1,98 @@
+---
+import logo from '../assets/brand/logo.svg?url';
+import { useTexts } from '../i18n/index.ts';
+import type { Locale } from '../i18n/locales.ts';
+import { ROUTES, type RouteKey } from '../i18n/routes.ts';
+import { site } from '../lib/site.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { nav, footer, home } = useTexts(locale);
+const { university, address } = site;
+const pages = [
+  'about',
+  'events',
+  'team',
+  'builderCenter',
+  'startGroup',
+  'faq',
+  'links',
+  'conduct',
+  'privacy',
+  'terms',
+] as const satisfies RouteKey[];
+const community = [
+  ['Meetup', site.links.meetup],
+  ['WhatsApp', site.links.whatsapp],
+  ['Instagram', site.links.instagram],
+  ['LinkedIn', site.links.linkedin],
+  ['YouTube', site.links.youtube],
+  ['GitHub', site.links.github],
+  [footer.drive, site.links.drive],
+] as const;
+---
+
+<footer class="border-t border-line">
+  <div class="frame grid lg:grid-cols-[20rem_1fr]">
+    <img
+      src={logo}
+      alt={home.logoAlt}
+      width="720"
+      height="720"
+      loading="lazy"
+      class="aspect-square w-full max-w-80 lg:max-w-none"
+    />
+    <div class="pad grid content-between gap-10 py-10 lg:border-l lg:border-line">
+      <div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
+        <div class="col-span-2 sm:col-span-1">
+          <h2 class="mb-3">{footer.pages}</h2>
+          <ul class="columns-2 gap-6 text-[0.9375rem] sm:columns-1 xl:columns-2">
+            {
+              pages.map((key) => (
+                <li class="break-inside-avoid">
+                  <a href={ROUTES[key][locale]} class="inline-block py-1 text-soft hover:text-white hover:underline">
+                    {nav[key]}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div>
+          <h2 class="mb-3">{footer.community}</h2>
+          <ul class="text-[0.9375rem]">
+            {
+              community.map(([name, url]) => (
+                <li>
+                  <a href={url} class="inline-block py-1 text-soft hover:text-white hover:underline">
+                    {name}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div>
+          <h2 class="mb-3">{footer.contact}</h2>
+          <address class="text-[0.9375rem] text-soft not-italic">
+            <a href={`mailto:${site.email}`} class="inline-block py-1 break-all hover:text-white hover:underline">
+              {site.email}
+            </a>
+            <p class="mt-2">
+              {university.shortName}, {university.campus}<br />
+              {address.street}<br />
+              {address.city}, {address.region}
+            </p>
+          </address>
+        </div>
+      </div>
+      <div class="grid max-w-[75ch] gap-2 text-sm text-soft">
+        <p>{footer.disclaimer}</p>
+        <p>{footer.license} {footer.trademark}</p>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,26 @@
+---
+import type { BrandColor } from '../lib/catalog.ts';
+import { mosaic } from '../lib/mosaic.ts';
+
+interface Props {
+  seed: string;
+  columns: number;
+  rows: number;
+  density: number;
+  color?: BrandColor | undefined;
+  class?: string;
+}
+
+const { seed, columns, rows, density, color, class: className } = Astro.props;
+const tiles = mosaic({ seed, columns, rows, density, color });
+---
+
+<svg
+  viewBox={`0 0 ${columns} ${rows}`}
+  class={className}
+  preserveAspectRatio="xMaxYMid slice"
+  shape-rendering="crispEdges"
+  aria-hidden="true"
+>
+  {tiles.map(({ x, y, fill }) => <path d={`M${x} ${y}h1v1h-1z`} fill={fill} />)}
+</svg>

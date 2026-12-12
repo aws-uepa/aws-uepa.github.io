@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import type { Locale } from '../i18n/locales.ts';
+import { EVENT_COLORS } from '../lib/catalog.ts';
+import { EVENT_ICONS } from '../lib/event-style.ts';
+import type { SiteEvent } from '../lib/events.ts';
+import IconCover from './IconCover.astro';
+
+interface Props {
+  event: SiteEvent;
+  locale: Locale;
+  sizes: string;
+  widths: number[];
+  eager?: boolean;
+}
+
+const { event, locale, sizes, widths, eager = false } = Astro.props;
+const { cover, type } = event.data;
+---
+
+{
+  cover ? (
+    <Image
+      src={cover.src}
+      alt={cover.alt[locale]}
+      widths={widths}
+      sizes={sizes}
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : 'auto'}
+      class="h-full w-full object-cover"
+    />
+  ) : (
+    <IconCover seed={event.slug} color={EVENT_COLORS[type]} icon={EVENT_ICONS[type]} />
+  )
+}

@@ -1,0 +1,31 @@
+---
+import { useTexts } from '../i18n/index.ts';
+import { ROUTES, type RouteKey } from '../i18n/routes.ts';
+import Base from '../layouts/Base.astro';
+
+const texts = useTexts('pt');
+const keys = [
+  'home',
+  'events',
+  'about',
+  'builderCenter',
+  'startGroup',
+  'faq',
+] as const satisfies RouteKey[];
+---
+
+<Base
+  locale="pt"
+  paths={{ pt: '/404', en: '/404' }}
+  title={texts.notFound.title}
+  description={texts.home.metaDescription}
+>
+  <meta slot="head" name="robots" content="noindex" />
+  <div class="frame pad pad-y">
+    <h1 class="text-title">{texts.notFound.title}</h1>
+    <p class="mt-4 text-soft">{texts.notFound.text}</p>
+    <ul class="mt-6 grid gap-2">
+      {keys.map((key) => <li><a href={ROUTES[key].pt} class="link">{texts.nav[key]}</a></li>)}
+    </ul>
+  </div>
+</Base>

@@ -1,0 +1,23 @@
+type: ctf
+role: organizer
+start: 2026-05-27T15:00:00-03:00
+end: 2026-05-27T18:00:00-03:00
+online: false
+venue:
+  name: UEPA, Campus XXII
+  address: Avenida Independência, S/N, ao lado da Usina da Paz do Icuí
+  city: Ananindeua
+cover:
+  src: ./cover.jpg
+  alt:
+    pt: Participantes resolvendo os desafios do CTF em notebooks
+    en: Participants solving CTF challenges on laptops
+gallery:
+  - src: ./room.jpg
+    alt:
+      pt: Sala com os participantes do CTF e mesa coberta com tecido da AWS
+      en: Room with CTF participants and a table covered with an AWS cloth
+  - src: ./opening.jpg
+    alt:
+      pt: Equipe do grupo apresentando as regras do CTF
+      en: The group's team presenting the CTF rules

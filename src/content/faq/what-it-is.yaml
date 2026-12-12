@@ -1,0 +1,8 @@
+order: 1
+onHome: true
+question:
+  pt: O que é o AWS Student Builder Group?
+  en: What is the AWS Student Builder Group?
+answer:
+  pt: É um programa da AWS para comunidades de estudantes que aprendem e ensinam computação em nuvem. Cada grupo é liderado por estudantes de uma instituição. O nosso fica na Universidade do Estado do Pará (UEPA), em Ananindeua. Até abril de 2026, o programa se chamava AWS Cloud Club.
+  en: It is an AWS program for student communities that learn and teach cloud computing. Each group is led by students from one institution. Ours is at the State University of Pará (UEPA), in Ananindeua, Brazil. Until April 2026 the program was called AWS Cloud Club.

@@ -1,0 +1,9 @@
+name: Easy Review
+order: 1
+icon: book
+image: ./easy-review.jpg
+text:
+  pt: "Resumos, diagramas e flashcards grátis para as certificações AWS."
+  en: "Free notes, diagrams and flashcards for AWS certifications."
+repository: https://github.com/jhermesn/easyreview
+website: https://jhermesn.dev/easyreview/

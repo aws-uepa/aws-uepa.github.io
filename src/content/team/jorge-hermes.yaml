@@ -1,0 +1,9 @@
+name: Jorge Hermes
+order: 1
+role: { pt: Líder do grupo, en: Group leader }
+photo: ./jorge-hermes.jpg
+certifications: [CLF, AIF, SAA]
+links:
+  linkedin: https://www.linkedin.com/in/jhermesn/
+  github: https://github.com/jhermesn
+  builderCenter: https://builder.aws.com/community/@jhermesn

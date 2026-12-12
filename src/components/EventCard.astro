@@ -1,0 +1,47 @@
+---
+import { useTexts } from '../i18n/index.ts';
+import type { Locale } from '../i18n/locales.ts';
+import { eventPath } from '../i18n/routes.ts';
+import { EVENT_ICONS, vividClass } from '../lib/event-style.ts';
+import type { SiteEvent } from '../lib/events.ts';
+import { formatDate } from '../lib/format.ts';
+import EventCover from './EventCover.astro';
+
+interface Props {
+  event: SiteEvent;
+  locale: Locale;
+}
+
+const { event, locale } = Astro.props;
+const t = useTexts(locale).events;
+const { type, venue, online } = event.data;
+const Icon = EVENT_ICONS[type];
+---
+
+<li class="group relative -mt-px -ml-px flex flex-col border border-line">
+  <div class="aspect-4/3 overflow-hidden">
+    <EventCover
+      event={event}
+      locale={locale}
+      widths={[360, 480, 720, 900]}
+      sizes="(min-width: 64rem) 28rem, (min-width: 40rem) 50vw, 100vw"
+    />
+  </div>
+  <p class:list={['flex items-center gap-2 px-5 py-2 font-mono text-[0.9375rem]', vividClass(type)]}>
+    <Icon size={20} stroke-width={1.75} aria-hidden="true" />
+    {t.types[type]}
+  </p>
+  <div class="px-5 pt-5 pb-7">
+    <h3 class="text-heading">
+      <a
+        href={eventPath(event.slug)[locale]}
+        class="decoration-1 underline-offset-4 group-hover:underline after:absolute after:inset-0"
+      >
+        {event.texts[locale].data.title}
+      </a>
+    </h3>
+    <p class="mt-2 text-soft">
+      <time datetime={event.start.toISOString()}>{formatDate(event.start, locale)}</time>{`, ${online ? t.online : venue?.city}`}
+    </p>
+  </div>
+</li>

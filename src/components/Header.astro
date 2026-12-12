@@ -1,0 +1,108 @@
+---
+import AwsLogo from '../assets/brand/aws.svg';
+import weave from '../assets/brand/weave.svg?url';
+import { useTexts } from '../i18n/index.ts';
+import { HTML_LANG, type Locale } from '../i18n/locales.ts';
+import { type LocalizedPath, ROUTES, type RouteKey } from '../i18n/routes.ts';
+import { site } from '../lib/site.ts';
+
+interface Props {
+  locale: Locale;
+  paths: LocalizedPath;
+}
+
+const { locale, paths } = Astro.props;
+const t = useTexts(locale).nav;
+const otherLocale: Locale = locale === 'pt' ? 'en' : 'pt';
+const items = [
+  'about',
+  'events',
+  'team',
+  'builderCenter',
+  'startGroup',
+  'faq',
+] as const satisfies RouteKey[];
+const isCurrent = (key: RouteKey) => ROUTES[key][locale] === paths[locale];
+---
+
+<header class="sticky top-0 z-20 border-b border-line bg-black">
+  <div class="frame flex h-14 items-stretch justify-between">
+    <a href={ROUTES.home[locale]} class="flex items-stretch">
+      <span class="flex w-16 items-center justify-center"><AwsLogo width={40} height={24} aria-hidden="true" /><span class="sr-only">AWS</span></span>{' '}
+      <img src={weave} alt="" width="56" height="56" class="h-full w-auto" />
+      <span class="flex w-30 items-center bg-white px-3 font-mono text-[0.8125rem] leading-tight text-black sm:w-auto sm:text-[0.9375rem]">
+        Student Builder Group
+      </span>{' '}
+      <span class="flex items-center bg-purple px-3 font-mono text-[0.8125rem] text-black sm:text-[0.9375rem]">
+        {site.university.shortName}<span class="sr-only">, {t.home}</span>
+      </span>
+    </a>
+
+    <nav aria-label={t.label} class="hidden items-stretch xl:flex">
+      <ul class="flex items-stretch">
+        {
+          items.map((key) => (
+            <li class="flex">
+              <a
+                href={ROUTES[key][locale]}
+                aria-current={isCurrent(key) ? 'page' : undefined}
+                class="flex items-center px-3.5 text-[0.9375rem] decoration-1 underline-offset-8 hover:underline aria-[current=page]:underline"
+              >
+                {t[key]}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a
+        href={paths[otherLocale]}
+        hreflang={HTML_LANG[otherLocale]}
+        lang={HTML_LANG[otherLocale]}
+        class="flex items-center border-l border-line px-4 text-[0.9375rem] underline-offset-8 hover:underline"
+      >
+        {t.switch}
+      </a>
+    </nav>
+
+    <button
+      type="button"
+      popovertarget="menu"
+      class="border-l border-line px-5 font-mono text-[0.9375rem] xl:hidden"
+    >
+      {t.open}
+    </button>
+  </div>
+
+  <nav
+    id="menu"
+    popover
+    aria-label={t.label}
+    class="inset-auto top-14 right-0 left-0 m-0 w-full border-b border-line bg-black text-white"
+  >
+    <ul>
+      {
+        items.map((key) => (
+          <li class="border-t border-line">
+            <a
+              href={ROUTES[key][locale]}
+              aria-current={isCurrent(key) ? 'page' : undefined}
+              class="block px-5 py-4 font-mono text-lg aria-[current=page]:underline"
+            >
+              {t[key]}
+            </a>
+          </li>
+        ))
+      }
+      <li class="border-t border-line">
+        <a
+          href={paths[otherLocale]}
+          hreflang={HTML_LANG[otherLocale]}
+          lang={HTML_LANG[otherLocale]}
+          class="block px-5 py-4 font-mono text-lg"
+        >
+          {t.switch}
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>

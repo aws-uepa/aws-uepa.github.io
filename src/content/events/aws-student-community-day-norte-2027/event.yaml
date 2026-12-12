@@ -1,0 +1,15 @@
+type: community-day
+role: co-organizer
+start: 2027-02-13T08:00:00-03:00
+end: 2027-02-13T18:00:00-03:00
+online: false
+venue:
+  name: Faci Wyden
+  address: Travessa dos Tupinambás, 461, Batista Campos
+  city: Belém
+meetupId: "317349800"
+cover:
+  src: ./cover.jpg
+  alt:
+    pt: Arte oficial do AWS Student Community Day Norte
+    en: Official artwork of AWS Student Community Day Norte

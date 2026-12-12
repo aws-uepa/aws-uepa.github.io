@@ -1,0 +1,15 @@
+date: 2026-09-03
+photo:
+  src: ./summit.jpg
+  alt:
+    pt: Jorge Hermes no pavilhão do AWS Summit São Paulo
+    en: Jorge Hermes in the AWS Summit São Paulo hall
+title:
+  pt: No AWS Summit São Paulo
+  en: At AWS Summit São Paulo
+text:
+  pt: Jorge Hermes deu a palestra "Do Localhost à Nuvem, DevOps para Quem Está Começando".
+  en: Jorge Hermes gave the talk "From Localhost to the Cloud, DevOps for Beginners".
+source:
+  name: Você Certificado
+  url: https://www.vocecertificado.com.br/como-foi-o-aws-summit-sao-paulo-2026/

@@ -1,0 +1,181 @@
+@import "tailwindcss";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "@fontsource-variable/inter/wght.css";
+
+@theme {
+  --color-*: initial;
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-line: #3d3d42;
+  --color-soft: #c5c5cc;
+
+  /* Official brand pairs. Text on a vivid colour is black, text on a dark one is white. */
+  --color-orange: #ff6200;
+  --color-orange-dark: #a6360d;
+  --color-green: #6ee750;
+  --color-green-dark: #3b4400;
+  --color-blue: #0578ff;
+  --color-blue-dark: #013357;
+  --color-purple: #b052ff;
+  --color-purple-dark: #580e98;
+  --color-pink: #ff4d8b;
+  --color-pink-dark: #8f0a3e;
+
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --text-display: clamp(2.5rem, 1.35rem + 4.6vw, 5rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.045em;
+  --text-figure: clamp(2rem, 1.2rem + 2.6vw, 3.5rem);
+  --text-figure--line-height: 1;
+  --text-figure--letter-spacing: -0.05em;
+  --text-title: clamp(1.875rem, 1.35rem + 2.1vw, 3rem);
+  --text-title--line-height: 1.12;
+  --text-title--letter-spacing: -0.035em;
+  --text-heading: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  --text-heading--line-height: 1.25;
+  --text-heading--letter-spacing: -0.02em;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-padding-top: 5rem;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-black);
+    color: var(--color-white);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid var(--focus, var(--color-green));
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-green);
+    color: var(--color-black);
+  }
+}
+
+@layer components {
+  .frame {
+    width: min(100%, 84rem);
+    margin-inline: auto;
+    border-inline: 1px solid var(--color-line);
+  }
+
+  .pad {
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  }
+
+  .pad-y {
+    padding-block: clamp(3rem, 7vw, 6rem);
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.625rem 1.25rem;
+    border: 1px solid currentColor;
+    font-family: var(--font-mono);
+    line-height: 1.3;
+    transition:
+      background-color 120ms,
+      color 120ms;
+  }
+
+  .button-solid {
+    background: var(--color-white);
+    border-color: var(--color-white);
+    color: var(--color-black);
+  }
+
+  .button-solid:hover {
+    background: var(--color-black);
+    color: var(--color-white);
+  }
+
+  .button-line:hover {
+    background: var(--color-white);
+    border-color: var(--color-white);
+    color: var(--color-black);
+  }
+
+  .button-ink {
+    background: var(--color-black);
+    border-color: var(--color-black);
+    color: var(--color-white);
+  }
+
+  .button-ink:hover {
+    background: transparent;
+    color: var(--color-black);
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+
+  .link:hover {
+    text-decoration-thickness: 3px;
+  }
+
+  .prose {
+    max-width: 68ch;
+  }
+
+  .prose > * + * {
+    margin-top: 1.1em;
+  }
+
+  .prose h2 {
+    margin-top: 2em;
+    font-size: var(--text-heading);
+    line-height: var(--text-heading--line-height);
+    letter-spacing: var(--text-heading--letter-spacing);
+  }
+
+  .prose ul {
+    padding-left: 1.2em;
+    list-style: square;
+  }
+
+  .prose li + li {
+    margin-top: 0.4em;
+  }
+
+  .prose strong {
+    font-weight: 600;
+  }
+
+  .prose a {
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .prose a:hover {
+    text-decoration-thickness: 3px;
+  }
+}

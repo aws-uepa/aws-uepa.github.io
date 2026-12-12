@@ -1,0 +1,23 @@
+type: meetup
+role: organizer
+start: 2026-03-14T08:00:00-03:00
+online: false
+venue:
+  name: UEPA, Centro de Ciências Naturais e Tecnologia (CCNT)
+  address: Travessa Doutor Enéas Pinheiro, 2626
+  city: Belém
+registrations: 214
+cover:
+  src: ./cover.jpg
+  alt:
+    pt: Auditório cheio durante o primeiro meetup
+    en: Full auditorium during the first meetup
+gallery:
+  - src: ./group.jpg
+    alt:
+      pt: Participantes do primeiro meetup reunidos no palco do auditório
+      en: First meetup attendees gathered on the auditorium stage
+  - src: ./team.jpg
+    alt:
+      pt: Equipe do grupo no palco, ao lado da mesa da UEPA
+      en: The group's team on stage, next to the UEPA table

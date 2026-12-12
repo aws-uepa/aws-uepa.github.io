@@ -1,0 +1,8 @@
+name: Wrong Answer Labs
+order: 3
+icon: lab
+image: ./wrong-answer-labs.jpg
+text:
+  pt: "Transforma a questão que você errou em um laboratório prático."
+  en: "Turns the question you got wrong into a hands-on lab."
+repository: https://github.com/jhermesn/wrong-answer-labs

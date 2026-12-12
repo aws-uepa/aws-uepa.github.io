@@ -1,0 +1,76 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import aif from '../assets/certs/ai-practitioner.svg?url';
+import clf from '../assets/certs/cloud-practitioner.svg?url';
+import ejpt from '../assets/certs/ejpt.svg?url';
+import saa from '../assets/certs/solutions-architect-associate.svg?url';
+import PageHeader from '../components/PageHeader.astro';
+import { fill, useTexts } from '../i18n/index.ts';
+import type { Locale } from '../i18n/locales.ts';
+import { ROUTES } from '../i18n/routes.ts';
+import Base from '../layouts/Base.astro';
+import { CERTIFICATION_NAMES } from '../lib/catalog.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTexts(locale).team;
+const team = (await getCollection('team')).sort((a, b) => a.data.order - b.data.order);
+const badges = { CLF: clf, AIF: aif, SAA: saa, eJPT: ejpt };
+const networks = {
+  linkedin: 'LinkedIn',
+  github: 'GitHub',
+  builderCenter: 'Builder Center',
+} as const;
+const networkKeys = Object.keys(networks) as (keyof typeof networks)[];
+---
+
+<Base
+  locale={locale}
+  paths={ROUTES.team}
+  title={t.metaTitle}
+  description={t.metaDescription}
+  crumbs={[{ name: t.title, path: ROUTES.team[locale] }]}
+>
+  <PageHeader title={t.title} intro={t.intro} seed="team" />
+  <ul class="frame grid md:grid-cols-2">
+    {
+      team.map(({ data }) => (
+        <li class="grid grid-cols-[8rem_1fr] border-b border-line sm:grid-cols-[14rem_1fr] md:odd:border-r">
+          <Image
+            src={data.photo}
+            alt={data.name}
+            widths={[224, 320, 448]}
+            sizes="(min-width: 40rem) 14rem, 8rem"
+            class="h-full w-full object-cover"
+          />
+          <div class="flex flex-col p-5 sm:p-6">
+            <h2 class="text-heading">{data.name}</h2>
+            <p class="mt-1 text-soft">{data.role[locale]}</p>
+            {data.certifications.length > 0 && (
+              <ul class="mt-4 flex flex-wrap gap-2" aria-label={t.certifications}>
+                {data.certifications.map((key) => (
+                  <li>
+                    <img src={badges[key]} alt={CERTIFICATION_NAMES[key]} title={CERTIFICATION_NAMES[key]} height="64" width="64" loading="lazy" class="h-16 w-auto" />
+                  </li>
+                ))}
+              </ul>
+            )}
+            <ul class="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-5 text-[0.9375rem]">
+              {networkKeys.map((key) => data.links[key] && (
+                <li>
+                  <a href={data.links[key]} class="link inline-block py-1" aria-label={fill(t.profileOn, { name: data.name, network: networks[key] })}>
+                    {networks[key]}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</Base>

@@ -1,0 +1,7 @@
+name: Egg Hunt
+order: 5
+icon: flag
+text:
+  pt: "Os desafios do nosso CTF de segurança na nuvem."
+  en: "The challenges from our cloud security CTF."
+repository: https://github.com/aws-uepa/aws-egg-hunt

@@ -1,0 +1,8 @@
+order: 3
+onHome: true
+question:
+  pt: Preciso saber AWS para entrar?
+  en: Do I need to know AWS to join?
+answer:
+  pt: Não. Os encontros misturam quem está começando com quem já trabalha com nuvem, e boa parte da programação é introdutória.
+  en: No. Our events mix beginners with people who already work with cloud, and much of the program is introductory.

@@ -1,0 +1,56 @@
+# Facts used across the site. Update the date next to a number whenever you change it.
+url: https://aws-uepa.github.io
+name: AWS Student Builder Group UEPA
+shortName: AWS SBG UEPA
+formerName: AWS Cloud Club UEPA
+officialName: AWS SBG at State University of Para - Ananindeua Campus XXII
+foundedIn: "2026-03"
+timeZone: America/Belem
+email: awscc.uepa@gmail.com
+
+university:
+  name: Universidade do Estado do Pará
+  shortName: UEPA
+  campus: Campus XXII
+  url: https://www.uepa.br
+
+address:
+  street: Avenida Independência, S/N
+  city: Ananindeua
+  region: Pará
+  regionCode: PA
+  postalCode: 67125-118
+  countryCode: BR
+
+# Token from Google Search Console (Settings > Ownership verification > HTML tag).
+googleSiteVerification: ""
+
+links:
+  meetup: https://www.meetup.com/aws-sbg-state-university-of-para-ananindeua-campus-xxii/
+  builderCenterInvite: https://builder.aws.com?inviteId=7d14347b-f463-43e8-808b-6fd90cdd928d
+  whatsapp: https://chat.whatsapp.com/COJWDE4wz5GIOhlsmah7pw
+  instagram: https://www.instagram.com/aws.sbg.uepa
+  linkedin: https://www.linkedin.com/company/aws-sbg-uepa/
+  youtube: https://www.youtube.com/@aws.sbg.uepa
+  github: https://github.com/aws-uepa
+  drive: https://drive.google.com/drive/folders/1iR1a2wHY0TWIx5IFcxRotn2mHyiPsIXs
+  eventSurvey: https://pulse.amazon/survey/UPCU4UQO
+  satisfactionSurvey: https://forms.gle/TEbp7tFPZraB4bLF8
+
+numbers:
+  members: { value: 518, asOf: 2026-12-11 }
+  certified: { value: 8, asOf: 2026-12-11 }
+  rating: { value: 4.9, reviews: 18, asOf: 2026-12-11 }
+
+referral: Jorge João Hermes Neto
+
+startGroup:
+  deadline: 2027-01-24T23:59:00-08:00
+  applicationUrl: https://pulse.amazon/application/CG90HN2N
+  officialUrl: https://builder.aws.com/content/3ITldzpQS7bvgVN01IkU2rFJn1o/applications-are-open-become-an-aws-student-builder-group-leader
+  checkedOn: 2026-12-11
+
+studentRewards:
+  officialUrl: https://builder.aws.com/content/3I1qkUtKhwU6K1VaGkfYRwtbz3o/introducing-student-rewards-on-aws-builder-center
+  verifyUrl: https://builder.aws.com/student-rewards
+  checkedOn: 2026-12-11

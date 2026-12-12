@@ -1,0 +1,54 @@
+{
+  "name": "aws-uepa.github.io",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site of the AWS Student Builder Group UEPA",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "vitest run",
+    "test:site": "vitest run --config vitest.site.config.ts",
+    "test:e2e": "playwright test",
+    "lighthouse": "lhci autorun",
+    "events:sync": "node scripts/sync-events.ts",
+    "photo": "node scripts/add-photo.ts"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.8",
+    "@fontsource-variable/inter": "5.3.1",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "@lucide/astro": "1.90.0",
+    "@tailwindcss/vite": "4.3.5",
+    "astro": "7.5.1",
+    "ical.js": "2.2.1",
+    "satori": "0.64.3",
+    "sharp": "0.35.6",
+    "tailwindcss": "4.3.5",
+    "uqr": "0.1.3",
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@biomejs/biome": "2.6.10",
+    "@lhci/cli": "0.17.0",
+    "@playwright/test": "1.66.0",
+    "@types/node": "24.19.5",
+    "node-html-parser": "9.0.18",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  },
+  "overrides": {
+    "css-what": "8.1.0",
+    "css-select": "7.0.0"
+  }
+}

@@ -1,0 +1,25 @@
+type: game-day
+role: organizer
+start: 2026-11-11T08:00:00-03:00
+end: 2026-11-11T12:00:00-03:00
+online: false
+venue:
+  name: UEPA, Campus XXII
+  address: Avenida Independência, S/N, ao lado da Usina da Paz do Icuí
+  city: Ananindeua
+meetupId: "317168552"
+registrations: 28
+cover:
+  src: ./cover.jpg
+  alt:
+    pt: Participantes do Game Day segurando a bandeira do grupo
+    en: Game Day participants holding the group's flag
+gallery:
+  - src: ./builder-cards.jpg
+    alt:
+      pt: Cartas do jogo AWS Builder Cards sobre a mesa
+      en: AWS Builder Cards laid out on a table
+  - src: ./match.jpg
+    alt:
+      pt: Equipe jogando AWS Builder Cards
+      en: A team playing AWS Builder Cards

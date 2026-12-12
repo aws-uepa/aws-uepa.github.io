@@ -1,0 +1,27 @@
+---
+import Faq from '../components/Faq.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { fill, useTexts } from '../i18n/index.ts';
+import type { Locale } from '../i18n/locales.ts';
+import { ROUTES } from '../i18n/routes.ts';
+import Base from '../layouts/Base.astro';
+import { site } from '../lib/site.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTexts(locale).faq;
+---
+
+<Base
+  locale={locale}
+  paths={ROUTES.faq}
+  title={t.metaTitle}
+  description={t.metaDescription}
+  crumbs={[{ name: t.title, path: ROUTES.faq[locale] }]}
+>
+  <PageHeader title={t.title} intro={fill(t.intro, { email: site.email })} seed="faq" />
+  <div class="frame pad pad-y"><Faq locale={locale} /></div>
+</Base>

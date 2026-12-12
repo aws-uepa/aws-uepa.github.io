@@ -1,0 +1,63 @@
+---
+import FactTiles from '../components/FactTiles.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Steps from '../components/Steps.astro';
+import { fill, useTexts } from '../i18n/index.ts';
+import type { Locale } from '../i18n/locales.ts';
+import { ROUTES } from '../i18n/routes.ts';
+import Base from '../layouts/Base.astro';
+import { formatPlainDate } from '../lib/format.ts';
+import { site } from '../lib/site.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const texts = useTexts(locale);
+const t = texts.builderCenter;
+const { officialUrl, verifyUrl, checkedOn } = site.studentRewards;
+---
+
+<Base
+  locale={locale}
+  paths={ROUTES.builderCenter}
+  title={t.metaTitle}
+  description={t.metaDescription}
+  crumbs={[{ name: texts.nav.builderCenter, path: ROUTES.builderCenter[locale] }]}
+  type="article"
+>
+  <PageHeader title={t.title} intro={t.lede} seed="builder" color="blue">
+    <div class="mt-9 flex flex-wrap gap-3">
+      <a href={site.links.builderCenterInvite} class="button button-solid">{t.create}</a>
+      <a href={verifyUrl} class="button button-line">{t.verify}</a>
+    </div>
+  </PageHeader>
+
+  <section class="frame">
+    <h2 class="pad text-title pt-16 pb-8">{t.rewardsTitle}</h2>
+    <FactTiles facts={t.rewards} />
+    <p class="pad py-5 text-sm text-soft">
+      {fill(t.checkedOn, { date: formatPlainDate(checkedOn, locale) })}{' '}
+      <a href={officialUrl} class="link">{t.official}</a>
+    </p>
+  </section>
+
+  <section class="frame pad pt-12 pb-16">
+    <h2 class="text-title mb-8">{t.stepsTitle}</h2>
+    <Steps steps={t.steps} />
+  </section>
+
+  <div class="border-t border-line">
+    <div class="frame pad pad-y grid gap-x-14 gap-y-14 lg:grid-cols-2">
+      <section>
+        <h2 class="text-title">{t.whoTitle}</h2>
+        <p class="mt-6 text-lg text-soft">{t.who}</p>
+      </section>
+      <section>
+        <h2 class="text-title">{t.whyTitle}</h2>
+        <ul class="mt-6 grid list-[square] gap-2 pl-5 text-soft">{t.why.map((item) => <li>{item}</li>)}</ul>
+      </section>
+    </div>
+  </div>
+</Base>

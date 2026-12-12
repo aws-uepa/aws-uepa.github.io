@@ -1,0 +1,280 @@
+{
+  "nav": {
+    "label": "Main navigation",
+    "open": "Menu",
+    "skip": "Skip to content",
+    "home": "Home page",
+    "about": "About",
+    "events": "Events",
+    "team": "Team",
+    "faq": "Questions",
+    "startGroup": "Start an SBG",
+    "builderCenter": "Builder Center",
+    "links": "Links and QR codes",
+    "conduct": "Code of Conduct",
+    "privacy": "Privacy",
+    "terms": "Terms of use",
+    "switch": "Português"
+  },
+  "home": {
+    "metaTitle": "AWS Student Builder Group UEPA, the AWS community in Belém, Brazil",
+    "metaDescription": "Student community at UEPA that learns and teaches cloud computing with AWS. Free meetups in Ananindeua, Belém and online, for anyone aged 18 or older.",
+    "definition": "AWS Student Builder Group UEPA is the community of students at the State University of Pará, in Ananindeua, Brazil, who learn and teach cloud computing with AWS. Joining is free for anyone aged 18 or older, from any course or institution.",
+    "join": "Join the group",
+    "seeEvents": "See the events",
+    "logoAlt": "The group's logo: a grid of 25 colored squares with the mark of the State University of Pará",
+    "title": "Learn cloud together",
+    "lead": "AWS Student Builder Group UEPA runs free meetups for students in Ananindeua, Belém and online. No experience needed.",
+    "photoAlt": "More than a hundred people gathered on the auditorium stage at the group's first meetup",
+    "next": "Next event",
+    "numbersTitle": "The group in numbers",
+    "numbers": {
+      "members": "people on Meetup",
+      "events": "events held",
+      "certified": "certified people",
+      "rating": "out of 5 on Meetup, from {reviews} reviews"
+    },
+    "numbersSource": "Figures from {date}.",
+    "eventsTitle": "What we have done",
+    "allEvents": "See all events",
+    "rewardsTitle": "12 free months of Skill Builder premium",
+    "rewardsText": "For students with a verified enrollment on AWS Builder Center.",
+    "rewardsLink": "See the benefits",
+    "startTitle": "Start a group at your university",
+    "startDeadline": "Apply by {date}.",
+    "startText": "We explain how it works and how it went when we started ours.",
+    "startLink": "How to start",
+    "highlightsTitle": "How far we got",
+    "source": "Source: {name}",
+    "projectsTitle": "Open projects",
+    "projectsText": "Made by people in the group. Use them, copy them, contribute.",
+    "openProject": "Open",
+    "seeCode": "See the code",
+    "teamTitle": "Who runs it",
+    "teamLink": "Meet the team",
+    "faqTitle": "Common questions",
+    "faqLink": "See all questions"
+  },
+  "events": {
+    "metaTitle": "AWS events in Belém and Ananindeua, Brazil",
+    "metaDescription": "Schedule and history of meetups, CTF, Game Day and certification sessions by AWS Student Builder Group UEPA in Belém, Ananindeua and online.",
+    "title": "Events",
+    "intro": "All of them free. Registration is on Meetup.",
+    "upcoming": "Upcoming",
+    "past": "Past events",
+    "none": "Nothing scheduled yet. Join us on Meetup to hear about the next one.",
+    "online": "Online",
+    "registrations": "{count} sign-ups on Meetup",
+    "date": "Date",
+    "time": "Time",
+    "timeRange": "{start} to {end}",
+    "timeStart": "From {start}",
+    "place": "Place",
+    "audience": "Audience",
+    "map": "Open the map",
+    "register": "See and register on Meetup",
+    "seeOnMeetup": "See the Meetup page",
+    "officialSite": "Official event site",
+    "photos": "Photos",
+    "back": "All events",
+    "roles": {
+      "organizer": "Organized by the group",
+      "co-organizer": "Organized with the groups at IFPA, UFPA and UNAMA",
+      "supporter": "Community event, supported by the group"
+    },
+    "types": {
+      "meetup": "Meetup",
+      "ctf": "CTF",
+      "game-day": "Game Day",
+      "certification": "Certification",
+      "community-day": "Community Day"
+    },
+    "details": "See program and registration"
+  },
+  "team": {
+    "metaTitle": "The AWS Student Builder Group UEPA team",
+    "metaDescription": "Meet the students who run AWS Student Builder Group UEPA, what each of them does and the certifications they have earned so far.",
+    "title": "Who runs it",
+    "intro": "Six students, each responsible for one area.",
+    "certifications": "Certifications",
+    "profileOn": "{name} on {network}"
+  },
+  "faq": {
+    "metaTitle": "Questions about AWS Student Builder Group UEPA",
+    "metaDescription": "Who can join, how much it costs, whether you need to know AWS, how to join and how to get event certificates from the AWS group at UEPA.",
+    "title": "Questions",
+    "intro": "Did not find your answer? Write to {email}."
+  },
+  "links": {
+    "metaTitle": "Links and QR codes of AWS Student Builder Group UEPA",
+    "metaDescription": "The group's QR codes and links to open during events: Builder Center, Meetup, WhatsApp and the feedback surveys for the session.",
+    "title": "Links and QR codes",
+    "intro": "Point your phone camera or tap a name.",
+    "qrAlt": "QR code for {name}",
+    "items": {
+      "builderCenterInvite": {
+        "name": "AWS Builder Center",
+        "text": "Create your free account and join the official community."
+      },
+      "meetup": {
+        "name": "Meetup",
+        "text": "Schedule and event registration."
+      },
+      "whatsapp": {
+        "name": "WhatsApp",
+        "text": "Announcements, questions and daily chat."
+      },
+      "eventSurvey": {
+        "name": "AWS survey",
+        "text": "Official survey about the event. For the group name, write: {officialName}. For the event type, choose the format, such as Meetup."
+      },
+      "satisfactionSurvey": {
+        "name": "Group survey",
+        "text": "Tell us what you thought of today's event."
+      }
+    }
+  },
+  "startGroup": {
+    "metaTitle": "How to start an AWS Student Builder Group at your university",
+    "metaDescription": "Requirements, deadline, benefits and steps to lead an AWS Student Builder Group, from the people who started the one at UEPA, in Brazil.",
+    "title": "Start your own group",
+    "lede": "Any higher education student can apply to lead an AWS Student Builder Group. No AWS experience is required.",
+    "deadlineTitle": "Applications are open",
+    "deadlineText": "To start a new group, send your application by {date}, 11:59 PM Pacific Time. In Belém, that is {time} on the following day.",
+    "closedText": "Applications for the last cohort closed on {date}. Check the official page for the next round.",
+    "apply": "Apply now",
+    "official": "Read the official call",
+    "requirementsTitle": "What AWS asks for",
+    "requirements": [
+      {
+        "value": "18+",
+        "label": "years old, enrolled in higher education"
+      },
+      {
+        "value": "12 months",
+        "label": "left at your institution, at least"
+      },
+      {
+        "value": "6 events",
+        "label": "a year, at least"
+      },
+      {
+        "value": "1 team",
+        "label": "and recognition from your institution"
+      }
+    ],
+    "benefitsTitle": "What you get",
+    "benefits": {
+      "credits": "AWS credits and certification vouchers",
+      "learning": "A QA.com learning license",
+      "swag": "Badges and points to exchange for swag",
+      "network": "A contact at AWS who supports you, and a network of leaders in other countries"
+    },
+    "stepsTitle": "Step by step",
+    "steps": [
+      {
+        "title": "Check if a group already exists",
+        "text": "Look for your institution on AWS Builder Center. If there is a group, talk to its leaders about joining."
+      },
+      {
+        "title": "Create your Builder Center account",
+        "text": "It is free and identifies you in AWS student programs. Take the chance to confirm your enrollment."
+      },
+      {
+        "title": "Send your application",
+        "text": "Explain why you want to lead the group and what you plan to do on campus."
+      },
+      {
+        "title": "Build your team",
+        "text": "While you wait, talk to classmates and faculty about rooms and dates."
+      }
+    ],
+    "referralTitle": "If the form asks for a referral",
+    "referralText": "You may name {referral}, leader of AWS Student Builder Group UEPA. AWS does not publish any rule that favors referred applicants, so put care into your answers.",
+    "storyTitle": "How it went at UEPA",
+    "story": [
+      "We began in March 2026 with an introductory event in Belém. Over nine months came a CTF, an AI meetup, a Game Day and two online certification sessions.",
+      "Six people share the work: leadership, community, finance and partnerships, marketing, technical direction and events. Registration happens on Meetup, and photos and slides go to a public Drive.",
+      "The UEPA group inspired the ones at UFPA, UNAMA and IFPA. If you want to talk about yours, write to {email}."
+    ],
+    "checkedOn": "Information checked on the official AWS page on {date}.",
+    "requirementsNote": "Leaders also write articles on AWS Builder Center and mentor their successor.",
+    "storyAlt": "The UEPA group's team on stage at the first meetup"
+  },
+  "builderCenter": {
+    "metaTitle": "AWS Builder Center for students: what you get",
+    "metaDescription": "How AWS Student Rewards works: 12 months of Skill Builder premium, credits and a certification voucher for students who verify enrollment.",
+    "title": "Students get more",
+    "lede": "An AWS Builder Center account is free. Once your enrollment is verified, it unlocks the Student Rewards program.",
+    "create": "Create an account with our invite",
+    "verify": "Verify your enrollment",
+    "rewardsTitle": "What you get",
+    "rewards": [
+      {
+        "value": "12 months",
+        "label": "of Skill Builder premium, worth US$ 449",
+        "note": "Verify your enrollment and complete your profile, with a photo and description."
+      },
+      {
+        "value": "US$ 10",
+        "label": "in AWS credits",
+        "note": "Earn 7 badges."
+      },
+      {
+        "value": "+ US$ 20",
+        "label": "in AWS credits",
+        "note": "Earn 14 badges."
+      },
+      {
+        "value": "1 voucher",
+        "label": "for a Foundational exam, worth US$ 100",
+        "note": "Earn 21 badges."
+      }
+    ],
+    "whoTitle": "Who is eligible",
+    "who": "Students aged 18 or older enrolled in an accredited higher education institution, in any country.",
+    "stepsTitle": "How to do it",
+    "steps": [
+      {
+        "title": "Create the account",
+        "text": "Use our invite to join already connected to our community."
+      },
+      {
+        "title": "Verify your enrollment",
+        "text": "Enter your name, institution and email. SheerID does the check, which usually takes minutes but may ask for a document."
+      },
+      {
+        "title": "Complete your profile",
+        "text": "Add a photo and description to unlock Skill Builder premium."
+      },
+      {
+        "title": "Take part",
+        "text": "Publishing articles, commenting and staying active earns badges."
+      }
+    ],
+    "whyTitle": "Why it is worth it",
+    "why": [
+      "Skill Builder premium gives access to labs and certification practice exams, which lowers the cost of studying.",
+      "The articles you publish stay on your profile and work as a portfolio.",
+      "At our certification events, a verified account has been a requirement to ask for a voucher."
+    ],
+    "official": "Read the official announcement",
+    "checkedOn": "Rules checked on the official AWS page on {date}. They may change."
+  },
+  "prose": {
+    "updated": "Updated on {date}"
+  },
+  "footer": {
+    "pages": "Pages",
+    "community": "Community",
+    "contact": "Contact",
+    "drive": "Public Drive",
+    "disclaimer": "A student-run group supported by the AWS Student Builder Groups program. This site does not represent Amazon Web Services or the State University of Pará.",
+    "license": "Code under the MIT license and texts under CC BY 4.0. Logos and photos are not included.",
+    "trademark": "AWS and the AWS logo are trademarks of Amazon.com, Inc. or its affiliates."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The address may have changed. These work:"
+  }
+}

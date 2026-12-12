@@ -1,0 +1,42 @@
+---
+import { useTexts } from '../i18n/index.ts';
+import type { Locale } from '../i18n/locales.ts';
+import { eventPath } from '../i18n/routes.ts';
+import { vividClass } from '../lib/event-style.ts';
+import type { SiteEvent } from '../lib/events.ts';
+import { formatDate, formatWeekday } from '../lib/format.ts';
+import EventCover from './EventCover.astro';
+
+interface Props {
+  event: SiteEvent;
+  locale: Locale;
+}
+
+const { event, locale } = Astro.props;
+const t = useTexts(locale).events;
+const { type, venue } = event.data;
+---
+
+<div class:list={['border-b border-black', vividClass(type)]} style="--focus: #000">
+  <div class="frame grid border-black/25 lg:grid-cols-2">
+    <div class="pad flex flex-col items-start justify-center py-12">
+      <slot />
+      <p class="text-title font-mono">{event.texts[locale].data.title}</p>
+      <p class="mt-5 text-lg">
+        <span class="inline-block first-letter:uppercase">{formatWeekday(event.start, locale)}</span>{', '}
+        <time datetime={event.start.toISOString()}>{formatDate(event.start, locale)}</time>
+        <br />
+        {venue ? `${venue.name}, ${venue.city}` : t.online}
+      </p>
+      <a href={eventPath(event.slug)[locale]} class="button button-ink mt-7">{t.details}</a>
+    </div>
+    <div class="aspect-video self-center">
+      <EventCover
+        event={event}
+        locale={locale}
+        widths={[480, 720, 1000, 1344]}
+        sizes="(min-width: 84rem) 42rem, (min-width: 64rem) 50vw, 100vw"
+      />
+    </div>
+  </div>
+</div>

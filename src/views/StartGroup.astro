@@ -1,0 +1,112 @@
+---
+import { Image } from 'astro:assets';
+import { Coins, Gift, GraduationCap, Network } from '@lucide/astro';
+import FactTiles from '../components/FactTiles.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Steps from '../components/Steps.astro';
+import teamPhoto from '../content/highlights/first-group.jpg';
+import { fill, useTexts } from '../i18n/index.ts';
+import type { Locale } from '../i18n/locales.ts';
+import { ROUTES } from '../i18n/routes.ts';
+import Base from '../layouts/Base.astro';
+import { formatDeadline, formatPlainDate, formatTime } from '../lib/format.ts';
+import { site } from '../lib/site.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const texts = useTexts(locale);
+const t = texts.startGroup;
+const { deadline, applicationUrl, officialUrl, checkedOn } = site.startGroup;
+const isOpen = deadline > new Date();
+const benefits = [
+  { icon: Coins, text: t.benefits.credits },
+  { icon: GraduationCap, text: t.benefits.learning },
+  { icon: Gift, text: t.benefits.swag },
+  { icon: Network, text: t.benefits.network },
+];
+const when = { date: formatDeadline(deadline, locale), time: formatTime(deadline, locale) };
+---
+
+<Base
+  locale={locale}
+  paths={ROUTES.startGroup}
+  title={t.metaTitle}
+  description={t.metaDescription}
+  crumbs={[{ name: texts.nav.startGroup, path: ROUTES.startGroup[locale] }]}
+  type="article"
+>
+  <PageHeader title={t.title} intro={t.lede} seed="start" color="green" />
+
+  <section class="bg-green text-black" style="--focus: #000">
+    <div class="frame pad flex flex-wrap items-center justify-between gap-6 border-0 py-8">
+      <div>
+        {isOpen && <h2 class="text-heading">{t.deadlineTitle}</h2>}
+        <p class="max-w-[60ch]">{fill(isOpen ? t.deadlineText : t.closedText, when)}</p>
+      </div>
+      <a href={isOpen ? applicationUrl : officialUrl} class="button button-ink">
+        {isOpen ? t.apply : t.official}
+      </a>
+    </div>
+  </section>
+
+  <section class="frame">
+    <h2 class="pad text-title pt-16 pb-8">{t.requirementsTitle}</h2>
+    <FactTiles facts={t.requirements} />
+    <p class="pad py-5 text-soft">{t.requirementsNote}</p>
+  </section>
+
+  <section class="frame pad pt-12 pb-16">
+    <h2 class="text-title">{t.benefitsTitle}</h2>
+    <ul class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        benefits.map(({ icon: Icon, text }) => (
+          <li>
+            <Icon size={56} stroke-width={1.25} class="text-green" aria-hidden="true" />
+            <p class="mt-4 max-w-[28ch] text-lg leading-snug">{text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="frame pad border-t border-line pad-y">
+    <h2 class="text-title mb-8">{t.stepsTitle}</h2>
+    <Steps steps={t.steps} />
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href={site.links.builderCenterInvite} class="button button-solid">{texts.builderCenter.create}</a>
+      <a href={ROUTES.builderCenter[locale]} class="button button-line">{texts.home.rewardsLink}</a>
+    </div>
+  </section>
+
+  <section class="border-t border-line">
+    <div class="frame grid lg:grid-cols-2">
+      <Image
+        src={teamPhoto}
+        alt={t.storyAlt}
+        widths={[480, 720, 1000, 1200]}
+        sizes="(min-width: 84rem) 42rem, (min-width: 64rem) 50vw, 100vw"
+        class="aspect-4/3 h-full w-full object-cover"
+      />
+      <div class="pad flex flex-col justify-center py-12">
+        <h2 class="text-title">{t.storyTitle}</h2>
+        <div class="mt-6 grid gap-4 text-soft">
+          {t.story.map((paragraph) => <p>{fill(paragraph, { email: site.email })}</p>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-line">
+    <div class="frame pad py-12">
+      <h2 class="text-heading">{t.referralTitle}</h2>
+      <p class="mt-3 max-w-[68ch] text-soft">{fill(t.referralText, { referral: site.referral })}</p>
+      <p class="mt-8 text-sm text-soft">
+        {fill(t.checkedOn, { date: formatPlainDate(checkedOn, locale) })}{' '}
+        <a href={officialUrl} class="link">{t.official}</a>
+      </p>
+    </div>
+  </section>
+</Base>

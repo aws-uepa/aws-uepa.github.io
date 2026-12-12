@@ -1,0 +1,7 @@
+order: 7
+question:
+  pt: Onde encontro o material dos eventos?
+  en: Where can I find event materials?
+answer:
+  pt: No Drive público do grupo, com link no rodapé do site, e nos repositórios da organização aws-uepa no GitHub.
+  en: In the group's public Drive, linked in the site footer, and in the aws-uepa organization on GitHub.

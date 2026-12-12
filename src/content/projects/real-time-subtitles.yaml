@@ -1,0 +1,7 @@
+name: Real-Time Subtitles
+order: 4
+icon: subtitles
+text:
+  pt: "Legendas traduzidas ao vivo para palestras em outros idiomas."
+  en: "Live translated subtitles for talks in other languages."
+repository: https://github.com/jhermesn/aws-real-time-subtitles

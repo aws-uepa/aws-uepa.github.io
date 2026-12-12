@@ -1,0 +1,26 @@
+---
+import type { Users } from '@lucide/astro';
+import { VIVID_CLASS } from '../lib/brand-class.ts';
+
+interface Props {
+  facts: { value: string; label: string; note?: string; icon?: typeof Users }[];
+}
+
+const COLORS = ['purple', 'orange', 'blue', 'green'] as const;
+const { facts } = Astro.props;
+---
+
+<ul class="grid grid-cols-2 lg:grid-cols-4">
+  {
+    facts.map(({ value, label, note, icon: Icon }, index) => (
+      <li class:list={['flex flex-col p-5 sm:p-7', VIVID_CLASS[COLORS[index % COLORS.length] ?? 'purple']]}>
+        {Icon && <Icon size={40} stroke-width={1.5} aria-hidden="true" class="mb-8" />}
+        <p class="mb-6">
+          <span class="text-figure block font-mono">{value}</span>{' '}
+          <span class="mt-2 block leading-snug">{label}</span>
+        </p>
+        {note && <p class="mt-auto border-t border-black/40 pt-3 text-[0.9375rem] leading-snug">{note}</p>}
+      </li>
+    ))
+  }
+</ul>

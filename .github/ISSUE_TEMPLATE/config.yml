@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Dúvida sobre o grupo ou os eventos (question about the group)
+    url: https://aws-uepa.github.io/faq
+    about: Veja as perguntas frequentes e os canais de contato.

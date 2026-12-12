@@ -1,0 +1,47 @@
+---
+import { renderSVG } from 'uqr';
+import { fill, useTexts } from '../i18n/index.ts';
+import type { Locale } from '../i18n/locales.ts';
+import { ROUTES } from '../i18n/routes.ts';
+import Base from '../layouts/Base.astro';
+import { site } from '../lib/site.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTexts(locale).links;
+const keys = Object.keys(t.items) as (keyof typeof t.items)[];
+---
+
+<Base
+  locale={locale}
+  paths={ROUTES.links}
+  title={t.metaTitle}
+  description={t.metaDescription}
+  crumbs={[{ name: t.title, path: ROUTES.links[locale] }]}
+>
+  <div class="frame pad pt-12 pb-8">
+    <h1 class="text-title">{t.title}</h1>
+    <p class="mt-3 text-lg text-soft">{t.intro}</p>
+  </div>
+  <ul class="frame grid sm:grid-cols-2 xl:grid-cols-3">
+    {
+      keys.map((key) => (
+        <li class="-mt-px -ml-px border border-line p-6">
+          <a href={site.links[key]} class="group block">
+            <div
+              role="img"
+              aria-label={fill(t.qrAlt, { name: t.items[key].name })}
+              class="bg-white p-4 [&>svg]:block [&>svg]:h-auto [&>svg]:w-full"
+              set:html={renderSVG(site.links[key], { border: 0, ecc: 'M' })}
+            />
+            <h2 class="text-heading mt-5 group-hover:underline">{t.items[key].name}</h2>
+          </a>
+          <p class="mt-2 text-soft">{fill(t.items[key].text, { officialName: site.officialName })}</p>
+        </li>
+      ))
+    }
+  </ul>
+</Base>

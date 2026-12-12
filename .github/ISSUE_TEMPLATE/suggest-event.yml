@@ -1,0 +1,20 @@
+name: Sugerir um evento (suggest an event)
+description: A topic, talk or format you would like to see in the group
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Qual é a ideia? (your idea)
+    validations:
+      required: true
+  - type: dropdown
+    id: format
+    attributes:
+      label: Formato (format)
+      options: [Meetup, CTF, Game Day, Certificação (certification), Outro (other)]
+  - type: dropdown
+    id: help
+    attributes:
+      label: Você quer ajudar a organizar ou palestrar? (would you like to help or speak)
+      options: ["Sim (yes)", "Não (no)"]

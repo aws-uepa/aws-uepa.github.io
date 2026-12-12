@@ -1,0 +1,69 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { BookOpen, Captions, Flag, FlaskConical, Gamepad2 } from '@lucide/astro';
+import { useTexts } from '../i18n/index.ts';
+import type { Locale } from '../i18n/locales.ts';
+import type { ProjectIcon } from '../lib/catalog.ts';
+import IconCover from './IconCover.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  locale: Locale;
+}
+
+const ICONS = {
+  book: BookOpen,
+  game: Gamepad2,
+  lab: FlaskConical,
+  subtitles: Captions,
+  flag: Flag,
+} as const satisfies Record<ProjectIcon, unknown>;
+
+const { project, locale } = Astro.props;
+const { name, icon, image, text, repository, website } = project.data;
+const t = useTexts(locale).home;
+---
+
+<li class="card -mt-px -ml-px flex flex-col border border-line">
+  <div class="cover aspect-16/10 overflow-hidden">
+    {
+      image ? (
+        <Image
+          src={image}
+          alt=""
+          widths={[360, 480, 720, 900]}
+          sizes="(min-width: 64rem) 28rem, (min-width: 40rem) 50vw, 100vw"
+          class="h-full w-full object-cover object-left-top"
+        />
+      ) : (
+        <IconCover seed={project.id} color="green" icon={ICONS[icon]} />
+      )
+    }
+  </div>
+  <div class="flex grow flex-col px-5 pt-5 pb-7">
+    <h3 class="text-heading">{name}</h3>
+    <p class="mt-2 text-soft">{text[locale]}</p>
+    <p class="mt-auto flex gap-5 pt-5 font-mono text-[0.9375rem]">
+      {website && <a href={website} class="link" aria-label={`${t.openProject}: ${name}`}>{t.openProject}</a>}
+      <a href={repository} class="link" aria-label={`${t.seeCode}: ${name}`}>{t.seeCode}</a>
+    </p>
+  </div>
+</li>
+
+<style>
+  /* Three cards on the first row, then the remaining ones share the next row. */
+  @media (min-width: 64rem) {
+    .card {
+      grid-column: span 2;
+    }
+
+    .card:nth-child(n + 4) {
+      grid-column: span 3;
+    }
+
+    .card:nth-child(n + 4) .cover {
+      aspect-ratio: 12 / 5;
+    }
+  }
+</style>

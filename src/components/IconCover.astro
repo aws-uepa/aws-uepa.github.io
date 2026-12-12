@@ -1,0 +1,22 @@
+---
+import type { Users } from '@lucide/astro';
+import { VIVID_CLASS } from '../lib/brand-class.ts';
+import type { BrandColor } from '../lib/catalog.ts';
+import Mosaic from './Mosaic.astro';
+
+interface Props {
+  seed: string;
+  color: BrandColor;
+  icon: typeof Users;
+  class?: string | undefined;
+}
+
+const { seed, color, icon: Icon, class: className } = Astro.props;
+---
+
+<div class:list={['relative grid h-full w-full place-items-center overflow-hidden bg-black', className]}>
+  <Mosaic seed={seed} columns={8} rows={6} density={0.45} color={color} class="absolute inset-0 h-full w-full" />
+  <span class:list={['relative grid aspect-square w-1/4 min-w-20 place-items-center', VIVID_CLASS[color]]}>
+    <Icon stroke-width={1.5} class="h-3/5 w-3/5" aria-hidden="true" />
+  </span>
+</div>

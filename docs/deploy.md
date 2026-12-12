@@ -19,6 +19,8 @@ The deploy goes through the same checks as a pull request. If one fails, the pub
 
 Click **Revert** on the pull request in GitHub and merge the new one. The deploy takes a few minutes.
 
-## Google Search Console
+## Search engines
 
-Paste the token of the "HTML tag" option into `googleSiteVerification`, in `src/data/site.yaml`. After the deploy, submit `/sitemap-index.xml` under **Sitemaps**.
+Every deploy tells Bing and the other engines of [IndexNow](https://www.indexnow.org) which pages to visit. Google needs a step by hand, once.
+
+Add the site to [Search Console](https://search.google.com/search-console) as a URL prefix and paste the token of the "HTML tag" option into `googleSiteVerification`, in `src/data/site.yaml`. After the deploy, submit `/sitemap-index.xml` under **Sitemaps**.

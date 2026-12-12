@@ -25,6 +25,9 @@ address:
 # Token from Google Search Console (Settings > Ownership verification > HTML tag).
 googleSiteVerification: ""
 
+# Public key that proves to IndexNow that we own the address. Any 32 hexadecimal digits will do.
+indexNowKey: 4b6cd127ba0e29938abdc34e0764b13a
+
 links:
   meetup: https://www.meetup.com/aws-sbg-state-university-of-para-ananindeua-campus-xxii/
   builderCenterInvite: https://builder.aws.com?inviteId=7d14347b-f463-43e8-808b-6fd90cdd928d

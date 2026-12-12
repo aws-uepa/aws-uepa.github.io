@@ -28,6 +28,7 @@ const siteSchema = z.strictObject({
     countryCode: z.string().length(2),
   }),
   googleSiteVerification: z.string(),
+  indexNowKey: z.string().regex(/^[\da-f]{32}$/),
   links: z.strictObject({
     meetup: z.url(),
     builderCenterInvite: z.url(),
